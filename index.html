@@ -10,7 +10,7 @@
 <style>
 /* VOICE: một người kèm học thân thiện, rõ ràng, khích lệ; tiếng Việt giản dị.
    IDEA: cuốn sổ lộ trình kiểu bảng tiến độ — mỗi chu trình 0.5 band là một bậc thang.
-   PICTURE: cầu thang band 4.0→6.0 khối đỏ cam, bậc đã qua tô đặc, bậc hiện tại có cờ.
+   PICTURE: cầu thang band 2.0→6.0 khối đỏ cam, bậc đã qua tô đặc, bậc hiện tại có cờ.
    COLOUR and TYPE: trắng / mực đen / đỏ cam #ff4a1c chủ đạo; mỗi kỹ năng một chấm màu. Be Vietnam Pro.
    LAYOUT: thanh công cụ dính trên, nội dung 1180px, ngăn AI trượt từ phải, xếp chồng dưới 600px. */
 :root{color-scheme:light dark;
@@ -83,15 +83,17 @@ main{padding:28px 0 80px}
 .hero p{color:#fff;opacity:.92;max-width:44ch}
 .hero .btn{background:#fff;color:#16110e;border-color:#fff}
 .hero .btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255/.6)}
-.ladder{display:flex;align-items:flex-end;gap:8px;height:clamp(200px,28vw,300px)}
-.step{flex:1;border-radius:12px 12px 4px 4px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;border:2px solid rgb(255 255 255/.75);color:#fff;transition:transform .5s}
+.ladder{display:flex;align-items:flex-end;gap:6px;height:clamp(200px,28vw,300px)}
+.step{flex:1;border-radius:12px 12px 4px 4px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 6px;min-width:0;border:2px solid rgb(255 255 255/.75);color:#fff;transition:transform .5s}
 .step.done{background:#fff;color:#16110e;border-color:#fff}
 .step.now{background:rgb(255 255 255/.22);border-color:#fff;border-width:3px}
-.step b{font-size:clamp(18px,2.4vw,26px);font-weight:800;line-height:1}
-.step small{font-size:13px;font-weight:500;opacity:.9}
+.step b{font-size:clamp(13px,1.9vw,22px);font-weight:800;line-height:1}
+.step small{font-size:11px;font-weight:500;opacity:.9;line-height:1.2;margin-top:3px;overflow-wrap:break-word}
+@media(max-width:1000px){.step small{display:none}}
+@media(max-width:720px){.ladder{gap:4px}.step{padding:6px 1px;align-items:center}.step b{font-size:12px;letter-spacing:-.02em}}
 .flag{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#16110e;color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.step small{display:none}}
-@media(prefers-reduced-motion:no-preference){.step{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.step:nth-child(2){animation-delay:.06s}.step:nth-child(3){animation-delay:.12s}.step:nth-child(4){animation-delay:.18s}.step:nth-child(5){animation-delay:.24s}@keyframes rise{from{transform:scaleY(.2);transform-origin:bottom;opacity:0}}}
+@media(prefers-reduced-motion:no-preference){.step{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}.step:nth-child(2){animation-delay:.06s}.step:nth-child(3){animation-delay:.12s}.step:nth-child(4){animation-delay:.18s}.step:nth-child(5){animation-delay:.24s}.step:nth-child(6){animation-delay:.3s}.step:nth-child(7){animation-delay:.36s}.step:nth-child(8){animation-delay:.42s}.step:nth-child(9){animation-delay:.48s}@keyframes rise{from{transform:scaleY(.2);transform-origin:bottom;opacity:0}}}
 /* stats */
 .stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
 .stat span{font-size:14px;color:var(--ink2)}
